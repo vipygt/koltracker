@@ -1,0 +1,82 @@
+# ============================================================
+#  Crypto KOL Tracker — config
+# ============================================================
+
+# --- 账号 -----------------------------------------------------
+# X/Twitter usernames（不带 @）。30-50 个是成本舒适区。
+accounts:
+  - lanaaielsa     # 拉哪
+  - Aspirin_2022   # 阿司匹林
+  - BidaoOfficial
+  - xxxApril_D13
+  - 0xAA_Science   # 0xAA
+  - Huang2024
+  - LeiIsRealGoat  # 大声发
+  - 0xNoNo_1       # 0xNoNo
+  - CyptoForest    # Forest
+  - 0xXian         # 20岁的枯坐炒币少年
+  - 099_eth        # 林韭韭
+  - 0xsanzang      # 0x三藏
+  - btc2ai         # Crypto北斗
+  - PSY_P488       # PSY.PSY
+  - Berry03311     # Berry
+  - CryptoHtdi     # No.17
+  - Arya_web3      # Arya@羊姐社区
+  - SuperBILI      #BILI
+  - Cryptochunshui #春水先生
+
+# --- 抓取参数 -------------------------------------------------
+# 回看多少小时。和你的定时任务间隔匹配（每天跑一次就 24）。
+lookback_hours: 24
+
+# 每账号最多抓几条。TwitterAPI.io 20 条一页。
+# 成本：每条 $0.00015。3 账号 × 20 条 ≈ $0.009 / 次，基本白嫖。
+# 上到 30 账号时建议 40 条/账号。
+max_tweets_per_account: 20
+
+# 跳过转推（否则同一条原推会被多个 KOL 重复计数虚高）。
+skip_retweets: true
+
+# --- 信号参数 -------------------------------------------------
+# 几个账号同时提到一个币才算"共同信号"。
+# 账号池小（<5）建议 2；池大（>20）建议 3，信号更干净。
+co_mention_threshold: 2
+
+# 模糊合并相近拼写的 cashtag（$ASTEROID / $ASTERIOD / $ATERROID 这类）。
+# 只合并 ≥6 字符且 Levenshtein 距离 ≤2 的组；合约地址永远严格比对。
+# 关掉就保留所有原拼写。
+fuzzy_merge_cashtags: true
+
+# 这些 cashtag 提及被忽略（稳定币、法币等无 alpha 的符号）。
+blocklist:
+  # 稳定币
+  - USD
+  - USDT
+  - USDC
+  - DAI
+  - BUSD
+  - USDE        # Ethena
+  - FDUSD       # First Digital
+  - PYUSD       # PayPal
+  - TUSD
+  # 法币
+  - EUR
+  - GBP
+  - JPY
+  - CNY
+  # 如果觉得大盘币太吵可以取消注释：
+  # - BTC
+  # - ETH
+  # - SOL
+  # 包装 / LST，通常不是 alpha 信号（根据需要打开）：
+  # - WBTC
+  # - WETH
+  # - STETH
+
+# --- 输出参数 -------------------------------------------------
+# 摘要头部时间戳的时区。大陆用户一般改成 Asia/Shanghai。
+timezone: "Asia/Shanghai"
+
+# Telegram 摘要每段最多展示多少个代币。
+top_co_n: 20        # 共同提及 section
+top_single_n: 10    # 单账号 section
