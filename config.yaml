@@ -25,6 +25,12 @@ accounts:
   - SuperBILI      #BILI
   - Cryptochunshui #春水先生
   - BTCdayu        #大宇
+  - ChinaWeb3     #ChinaWeb3
+  - xiaomustock   #川沐
+  - real_dr_pump  #Dr. 67. Pump 很专业视角
+  - Arron_finance #Arron
+  - Unipioneer    #0xᴜᴇzhᴀng|985.eth
+  - bclaobai      #老白｜LaoBai
 # --- 抓取参数 -------------------------------------------------
 # 回看多少小时。和你的定时任务间隔匹配。
 # 一天跑两次（07:30 + 20:00）：13 小时 ≈ 半天 + 30min 重叠保险，几乎无重复推送。
